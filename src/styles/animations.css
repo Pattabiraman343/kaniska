@@ -1,0 +1,40 @@
+.floaters { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.floater { position: absolute; bottom: -40px; color: rgba(184,107,128,.38); animation: floatUp linear infinite; }
+.blob { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; filter: blur(70px); opacity: .55; }
+.blob-a { background: var(--rose); top: -22vmax; left: -20vmax; }
+.blob-b { background: #fff; bottom: -20vmax; right: -18vmax; }
+
+.fireworks { position: absolute; inset: 0; pointer-events: none; }
+.firework { position: absolute; }
+.firework i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; opacity: 0; animation: explode 2.8s ease-out infinite; }
+
+.shake { animation: shake .7s ease-in-out .3s 2; }
+.angry { animation: bounce .7s ease-in-out infinite; }
+.ribbon-wiggle { transform-origin: 150px 113px; animation: wiggle 1.6s ease-in-out infinite; }
+
+@keyframes floatUp { to { transform: translate(24px, -115vh) rotate(40deg); } }
+@keyframes explode {
+  0% { opacity: 0; transform: rotate(var(--a)) translateX(0); }
+  10% { opacity: 1; }
+  70% { opacity: 0; transform: rotate(var(--a)) translateX(60px); }
+  100% { opacity: 0; }
+}
+@keyframes shake { 20%, 60% { translate: -10px 0; } 40%, 80% { translate: 10px 0; } }
+@keyframes bounce { 50% { transform: translateY(-10px) scale(1.15); } }
+@keyframes wiggle { 25% { transform: rotate(5deg); } 75% { transform: rotate(-5deg); } }
+@keyframes bob { 50% { translate: 0 -10px; } }
+@keyframes blink { 50% { opacity: .2; } }
+@keyframes lock { 50% { transform: scale(.9); } }
+@keyframes focus { 0% { filter: blur(9px); } 45% { filter: blur(0); } 65% { filter: blur(3px); } 100% { filter: blur(0); } }
+@keyframes shut { 0%, 100% { transform: scaleY(0); } 45% { transform: scaleY(1); } }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes develop { from { filter: brightness(1.9) sepia(.8) blur(5px); transform: scale(1.18); } to { filter: none; transform: scale(1); } }
+@keyframes pulse { 50% { transform: scale(1.2) rotate(8deg); } }
+@keyframes rise { 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-190px); } }
+@keyframes twinkle { 50% { opacity: .15; transform: scale(.6); } }
+@keyframes heartglow { 50% { box-shadow: 0 0 26px 4px rgba(232,106,140,.5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaters .floater, .fireworks { display: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
